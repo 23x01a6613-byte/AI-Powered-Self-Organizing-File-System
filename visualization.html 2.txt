@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Semantic Entropy File System – Visualization</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .folder {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .folder h2 {
+      margin-top: 0;
+      color: #333;
+      font-size: 18px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+
+    .file {
+      display: block;
+      padding: 6px 10px;
+      margin: 5px 0;
+      background: #e3f2fd;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .file:hover {
+      background: #bbdefb;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>📂 Semantic Entropy File System – Visualization</h1>
+
+  <div class="container" id="folders"></div>
+
+  <script>
+    fetch("visualization_data.json")
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById("folders");
+
+        for (const folder in data) {
+          const folderDiv = document.createElement("div");
+          folderDiv.className = "folder";
+
+          const title = document.createElement("h2");
+          title.textContent = folder.replace("_", " ");
+          folderDiv.appendChild(title);
+
+          data[folder].forEach(file => {
+            const fileLink = document.createElement("a");
+            fileLink.className = "file";
+            fileLink.textContent = file;
+
+            // 👉 File same folder lo unte
+            fileLink.href = file;
+
+            // New tab lo open
+            fileLink.target = "_blank";
+
+            folderDiv.appendChild(fileLink);
+          });
+
+          container.appendChild(folderDiv);
+        }
+      })
+      .catch(error => {
+        console.error("Error loading visualization data:", error);
+        document.body.innerHTML +=
+          "<p style='color:red'>Failed to load visualization data</p>";
+      });
+  </script>
+
+</body>
+</html>
